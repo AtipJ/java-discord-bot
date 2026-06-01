@@ -27,7 +27,7 @@ public class NewsFetcher {
                 count++;
             }
 
-            if (newsData.length() == 0) return "ไม่มีข่าวสดใหม่ในตอนนี้ครับ";
+            if (newsData.isEmpty()) return "ไม่มีข่าวสดใหม่ในตอนนี้ครับ";
             return newsData.toString();
 
         } catch (Exception e) {

@@ -101,7 +101,9 @@ public class DatabaseManager {
             pstmt.setString(1, symbol);
             ResultSet rs = pstmt.executeQuery();
             if (rs.next()) return rs.getDouble("last_price");
-        } catch (Exception e) { }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
         return -1;
     }
 
@@ -113,6 +115,8 @@ public class DatabaseManager {
             pstmt.setString(1, symbol);
             pstmt.setDouble(2, price);
             pstmt.executeUpdate();
-        } catch (Exception e) { }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 }
